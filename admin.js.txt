@@ -1,0 +1,14 @@
+async function add(){
+
+let q=document.getElementById("q").value;
+let a=document.getElementById("a").value;
+
+let data=JSON.parse(localStorage.getItem("qa")||"[]");
+
+data.push({q,a});
+
+localStorage.setItem("qa",JSON.stringify(data));
+
+alert("تمت الاضافة");
+
+}

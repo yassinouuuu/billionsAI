@@ -1,0 +1,50 @@
+let data=[];
+let fuse;
+
+fetch("data.json")
+.then(res=>res.json())
+.then(json=>{
+data=json;
+
+fuse=new Fuse(data,{
+keys:["q"],
+threshold:0.4
+});
+
+});
+
+function ask(){
+
+let q=document.getElementById("question").value;
+
+addMessage(q,"user");
+
+let result=fuse.search(q);
+
+let answer="لم أجد جواب مناسب";
+
+if(result.length>0){
+answer=result[0].item.a;
+}
+
+setTimeout(()=>{
+addMessage(answer,"bot");
+},500);
+
+}
+
+function addMessage(text,type){
+
+let box=document.getElementById("messages");
+
+let div=document.createElement("div");
+
+div.className=type;
+
+div.innerText=text;
+
+box.appendChild(div);
+
+box.scrollTop=box.scrollHeight;
+
+}
